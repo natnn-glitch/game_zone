@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GAMEZONE - Brawl Stars</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Orbitron:wght@700&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+
+    <div class="cursor"></div>
+    <div class="cursor-trail"></div>
+
+    <!-- Barra de Navegación -->
+    <nav class="navbar navbar-expand-lg navbar-dark header">
+        <div class="header-inner container-fluid">
+            <div class="logo" onclick="window.location.href='index.html'">
+                <div class="logo-icon">⬡</div>
+                <div class="logo-text">GAME<span class="logo-accent">ZONE</span></div>
+            </div>
+            <button class="navbar-toggler menu-btn" type="button" data-bs-toggle="collapse" data-bs-target="#navGamerMenu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navGamerMenu">
+                <div class="navbar-nav nav">
+                    <a class="nav-link" href="index.html">INICIO</a>
+                    <div class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle active text-info" href="#" id="juegosDrop" role="button" data-bs-toggle="dropdown">JUEGOS</a>
+                        <ul class="dropdown-menu dropdown-menu-dark custom-dropdown-bg" aria-labelledby="juegosDrop">
+                            <li><a class="dropdown-item dropdown-custom-link" href="minecraft.html">MINECRAFT</a></li>
+                            <li><a class="dropdown-item dropdown-custom-link" href="mobile-legends.html">MOBILE LEGENDS</a></li>
+                            <li><a class="dropdown-item dropdown-custom-link" href="brawl-stars.html">BRAWL STARS</a></li>
+                            <li><a class="dropdown-item dropdown-custom-link" href="clash-royale.html">CLASH ROYALE</a></li>
+                            <li><a class="dropdown-item dropdown-custom-link" href="free-fire.html">FREE FIRE</a></li>
+                        </ul>
+                    </div>
+                    <a class="nav-link" href="index.html#juegos-grid-section">CATEGORÍAS</a>
+                    <a class="nav-link" href="index.html#formulario-comunidad">CONTACTO</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Contenido -->
+    <main class="games-section container game-page-main">
+        
+        <!-- 🟢 MOVEMOS EL BOTÓN POR LA FUERZA CON POSITION RELATIVE -->
+        <div style="position: relative; top: 90px; margin-bottom: 90px; z-index: 99;">
+            <a href="index.html" class="btn btn-outline-info font-tech" style="letter-spacing: 0.1em; font-weight: 700; padding: 10px 20px; border-image: linear-gradient(to right, #00f5ff, #ff3c5f) 1;">
+                ◀ VOLVER AL INICIO
+            </a>
+        </div>
+        </div>
+
+        <!-- Bloque de Presentación Principal -->
+        <section class="game-mega-block mb-4">
+            <div class="row align-items-center g-4">
+                <div class="col-12 col-lg-5">
+                    <span class="badge bg-warning text-dark mb-2 font-tech" style="letter-spacing: 0.1em; padding: 6px 12px;">3V3 ACTION BRAWLER</span>
+                    <h2 class="mega-game-title m-0 mb-3" style="font-family: 'Bebas Neue', sans-serif; font-size: clamp(2.5rem, 5vw, 4.5rem); line-height: 1.1; color: #ffffff;">
+                        BRAWL <span style="color: #ff3c5f;">STARS</span>
+                    </h2>
+                    <p class="mega-game-desc">
+                        Un vertiginoso juego de lucha multijugador 3v3 y supervivencia en tercera persona. Elige a tus brawlers favoritos con mecánicas únicas, compite en múltiples modos de juego locos y desbloquea gadgets potentes en la arena.
+                    </p>
+                </div>
+                <div class="col-12 col-lg-7">
+                    <div class="hero-image-wrapper">
+                        <img src="https://subsonic.com/img/cms/Brawl%20Stars/Brawl%20Stars%20DESKTOP.jpg" class="img-fluid hero-collage-img" alt="Brawl Stars Arena">
+                        <div class="hero-img-glow"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Fila de Guías Rápidas -->
+            <div class="row g-3 mt-4 sub-game-info">
+                <div class="col-12 col-md-4">
+                    <div class="info-square-card">
+                        <h5>📰 ÚLTIMA NOTICIA</h5>
+                        <p>Se revela la nueva temporada del Brawl Pass con aspectos temáticos cibernéticos y un mapa de supervivencia modificado.</p>
+                    </div>
+                </div>
+                <div class="col-12 col-md-4">
+                    <div class="info-square-card">
+                        <h5>⚔️ ESTRATEGIA AVANZADA</h5>
+                        <p>En el modo Atrapagemas, el rol asignado como portador central debe mantener el control del mapa sin sobreextender la línea defensiva.</p>
+                    </div>
+                </div>
+                <div class="col-12 col-md-4">
+                    <div class="info-square-card">
+                        <h5>💡 TIP DEL MES</h5>
+                        <p>No dispares ráfagas con auto-apuntado si el enemigo se desplaza horizontalmente; calcula la trayectoria de forma manual.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Nueva Fila: Más Información y Datos Técnicos -->
+        <div class="row g-4 mb-4">
+            <div class="col-12 col-md-6">
+                <div class="info-mini-card" style="padding: 2rem;">
+                    <h4 style="font-family: 'Bebas Neue', sans-serif; letter-spacing: 0.05em; color: #ffffff;" class="mb-3">MODOS DE JUEGO PRINCIPALES</h4>
+                    <p class="mb-2">🔹 <strong>Atrapagemas:</strong> Derrota al equipo rival en un 3v3 y mantén 10 gemas antes de que termine el contador.</p>
+                    <p class="mb-2">🔹 <strong>Supervivencia (Solo/Dúo):</strong> Un mini battle royale caótico de 10 brawlers donde solo uno saldrá victorioso.</p>
+                    <p class="mb-0">🔹 <strong>Balón Brawl:</strong> Demuestra tus habilidades de fútbol y anota dos goles en la portería enemiga.</p>
+                </div>
+            </div>
+            <div class="col-12 col-md-6">
+                <div class="info-mini-card" style="padding: 2rem;">
+                    <h4 style="font-family: 'Bebas Neue', sans-serif; letter-spacing: 0.05em; color: #ffffff;" class="mb-3">FICHA TÉCNICA</h4>
+                    <ul class="tech-spec-list">
+                        <li><span>Desarrollador:</span> <span>Supercell</span></li>
+                        <li><span>Espacio Mínimo:</span> <span>Aproximadamente 1.5 GB</span></li>
+                        <li><span>Plataformas:</span> <span>Android / iOS</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Nueva Zona de Descarga al Final de la Página -->
+        <section class="download-zone-box text-center text-md-start mb-5">
+            <div class="row align-items-center g-3">
+                <div class="col-12 col-md-6">
+                    <h3 style="font-family: 'Bebas Neue', sans-serif; font-size: 2rem; color: #ffffff; margin: 0;">¿LISTO PARA ARRASAR LA ARENA?</h3>
+                    <p style="color: var(--text-muted); font-size: 0.9rem; margin: 5px 0 0 0;">Descarga el juego oficial desde las tiendas de aplicaciones verificadas.</p>
+                </div>
+                <div class="col-12 col-md-6 text-md-end d-flex gap-2 justify-content-center justify-content-md-end">
+                    <a href="https://play.google.com/store/apps/details?id=com.supercell.brawlstars" target="_blank" class="btn-download-market btn-android">🤖 GOOGLE PLAY</a>
+                    <a href="https://apps.apple.com/es/app/brawl-stars/id1229017907" target="_blank" class="btn-download-market btn-ios">🍏 APP STORE</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

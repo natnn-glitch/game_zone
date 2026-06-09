@@ -1,0 +1,739 @@
+/* ===== VARIABLES ORIGINALES ===== */
+:root {
+  --bg: #060810;
+  --bg2: #0d1117;
+  --bg3: #111827;
+  --surface: #161c2d;
+  --surface2: #1e2740;
+  --border: rgba(255,255,255,0.07);
+  --text: #e8eaf0;
+  --text-muted: #6b7280;
+  --accent: #00f5ff; /* Azul cian del cursor */
+  --accent2: #ff3c5f; /* Rosa al pasar por las tarjetas */
+  --accent3: #ffe000;
+  --fortnite: #00c4ff;
+  --minecraft: #4caf50;
+  --brawl: #ff6b35;
+  --lol: #c89b3c;
+  --pubg: #e8c44c;
+  --valorant: #ff4655;
+  --font-display: 'Bebas Neue', sans-serif;
+  --font-body: 'Rajdhani', sans-serif;
+  --font-tech: 'Orbitron', monospace;
+  --radius: 12px;
+  --shadow: 0 8px 40px rgba(0,0,0,0.6);
+}
+
+/* ===== RESET GENERAL ===== */
+*, *::before, *::after { 
+  box-sizing: border-box; 
+  margin: 0; 
+  padding: 0; 
+}
+
+html { 
+  scroll-behavior: smooth; 
+  font-size: 16px; 
+}
+
+body {
+  background: var(--bg) !important; /* !important definitivo para matar el fondo blanco */
+  color: var(--text);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+  cursor: none !important; /* Oculta el puntero clásico de Windows en toda la app */
+}
+
+a, button, select, input {
+  cursor: none !important; /* Fuerza a que los elementos interactivos tampoco muestren el mouse normal */
+}
+
+a { 
+  text-decoration: none; 
+  color: inherit; 
+}
+
+ul { 
+  list-style: none; 
+}
+
+svg { 
+  width: 20px; 
+  height: 20px; 
+  fill: none; 
+  stroke: currentColor; 
+  stroke-width: 2.5; 
+  stroke-linecap: round; 
+  stroke-linejoin: round; 
+}
+
+/* ===== PUNTERO PERSONALIZADO DINÁMICO ===== */
+.cursor {
+  width: 12px;
+  height: 12px;
+  background: var(--accent);
+  border-radius: 50%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: width 0.2s, height 0.2s, background 0.2s;
+  mix-blend-mode: difference;
+}
+
+.cursor-trail {
+  width: 32px;
+  height: 32px;
+  border: 1.5px solid var(--accent);
+  border-radius: 50%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%, -50%);
+  transition: transform 0.08s linear, opacity 0.3s; /* Suavizado de seguimiento */
+  opacity: 0.6;
+}
+
+/* ===== HEADER & NAVBAR (ESTILO GAMEZONE) ===== */
+.header {
+  position: fixed; 
+  top: 0; 
+  left: 0; 
+  right: 0;
+  z-index: 100;
+  background: rgba(6,8,16,0.75) !important;
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 !important;
+}
+
+.header-inner {
+  max-width: 1400px; 
+  margin: 0 auto;
+  padding: 0 2rem;
+  height: 70px;
+  display: flex; 
+  align-items: center; 
+  justify-content: space-between;
+}
+
+.logo { 
+  display: flex; 
+  align-items: center; 
+  gap: 10px; 
+}
+
+.logo-icon { 
+  font-size: 1.6rem; 
+  color: var(--accent); 
+  line-height: 1; 
+}
+
+.logo-text { 
+  font-family: var(--font-tech); 
+  font-size: 1.1rem; 
+  font-weight: 700; 
+  letter-spacing: 0.1em; 
+}
+
+.logo-accent { 
+  color: var(--accent); 
+}
+
+.nav { 
+  display: flex; 
+  gap: 2rem; 
+  align-items: center;
+}
+
+.nav-link {
+  font-family: var(--font-tech); 
+  font-size: 0.75rem; 
+  letter-spacing: 0.15em;
+  color: var(--text-muted) !important;
+  transition: color 0.2s;
+  position: relative;
+  background: transparent !important;
+}
+
+.nav-link::after {
+  content: ''; 
+  position: absolute; 
+  bottom: -4px; 
+  left: 0; 
+  right: 0;
+  height: 1px; 
+  background: var(--accent);
+  transform: scaleX(0); 
+  transform-origin: left;
+  transition: transform 0.2s;
+}
+
+.nav-link:hover, .nav-link.active { 
+  color: var(--accent) !important; 
+}
+
+.nav-link:hover::after, .nav-link.active::after { 
+  transform: scaleX(1); 
+}
+
+/* Estilo para el botón hamburguesa móvil de Bootstrap */
+.menu-btn {
+  border: 1px solid var(--border) !important;
+  padding: 6px 12px; 
+  border-radius: 6px;
+}
+.navbar-toggler-icon {
+  filter: invert(1); /* Vuelve el icono blanco */
+}
+
+/* Menú Desplegable Cyberpunk */
+.custom-dropdown-bg {
+  background-color: var(--bg2) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 6px !important;
+  padding: 0.5rem 0 !important;
+  box-shadow: var(--shadow);
+}
+
+.dropdown-custom-link {
+  font-family: var(--font-tech);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  color: var(--text-muted) !important;
+  padding: 0.6rem 1.5rem !important;
+  transition: all 0.2s ease;
+}
+
+.dropdown-custom-link:hover {
+  color: var(--accent) !important;
+  background-color: rgba(0, 245, 255, 0.05) !important;
+}
+
+/* ===== HERO PORTADA (DISEÑO EXACTO REPRODUCIDO) ===== */
+.hero {
+  min-height: 100vh;
+  display: flex; 
+  align-items: center;
+  position: relative; 
+  overflow: hidden;
+  padding: 120px 2rem 80px;
+}
+
+.hero-bg {
+  position: absolute; 
+  inset: 0;
+  background: radial-gradient(ellipse 80% 60% at 60% 40%, rgba(0,245,255,0.06) 0%, transparent 70%),
+              radial-gradient(ellipse 50% 50% at 20% 80%, rgba(255,60,95,0.05) 0%, transparent 60%);
+  z-index: 1;
+}
+
+.hero-grid {
+  position: absolute; 
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+  z-index: 1;
+}
+
+.hero-content {
+  position: relative; 
+  z-index: 2;
+  max-width: 1400px; 
+  margin: 0 auto;
+  width: 100%;
+}
+
+.hero-eyebrow {
+  font-family: var(--font-tech); 
+  font-size: 0.65rem;
+  letter-spacing: 0.3em; 
+  color: var(--accent);
+  margin-bottom: 1.5rem;
+  animation: fadeUp 0.6s 0.2s ease forwards;
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 12vw, 10rem);
+  line-height: 0.88;
+  letter-spacing: -0.01em;
+  margin-bottom: 2rem;
+}
+
+.line1 { display: block; color: var(--text); animation: slideIn 0.6s 0.3s ease forwards; }
+.line2 { display: block; color: var(--accent); -webkit-text-stroke: 1px var(--accent); -webkit-text-fill-color: transparent; animation: slideIn 0.6s 0.45s ease forwards; }
+.line3 { display: block; color: var(--accent2); animation: slideIn 0.6s 0.6s ease forwards; }
+
+.hero-desc {
+  max-width: 500px; 
+  font-size: 1.05rem; 
+  color: var(--text-muted);
+  line-height: 1.7; 
+  margin-bottom: 2.5rem;
+  animation: fadeUp 0.6s 0.7s ease forwards;
+}
+
+/* ===== SECCIÓN GALERÍA DE JUEGOS ===== */
+.games-section {
+  max-width: 1400px; 
+  margin: 0 auto;
+  padding: 6rem 2rem;
+}
+
+.section-header { 
+  text-align: center; 
+  margin-bottom: 4rem; 
+}
+
+.section-tag { 
+  font-family: var(--font-tech); 
+  font-size: 0.65rem; 
+  letter-spacing: 0.25em; 
+  color: var(--accent); 
+  margin-bottom: 0.8rem; 
+}
+
+.section-title { 
+  font-family: var(--font-display); 
+  font-size: clamp(2.5rem, 6vw, 4.5rem); 
+  letter-spacing: 0.02em; 
+}
+
+.accent { 
+  color: var(--accent2); 
+}
+
+/* --- MÓDULOS DE IMÁGENES CLIQUEABLES --- */
+.game-image-link {
+  display: block;
+  text-decoration: none;
+}
+
+.game-img-card-wrapper {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), border-color 0.3s;
+  box-shadow: var(--shadow);
+}
+
+.game-display-img {
+  width: 100%;
+  height: 390px; /* Tamaño establecido perfecto para rejillas de 5 columnas */
+  object-fit: cover;
+  transition: transform 0.5s ease;
+  display: block;
+}
+
+.game-card-label {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  background: linear-gradient(transparent, rgba(6, 8, 16, 0.95) 75%);
+  padding: 35px 10px 15px;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  letter-spacing: 0.05em;
+  text-align: center;
+  color: var(--text);
+  z-index: 2;
+}
+
+/* Capas de Iluminación Trasera Pasiva */
+.card-glow {
+  position: absolute; 
+  inset: 0;
+  opacity: 0; 
+  transition: opacity 0.4s;
+  pointer-events: none; 
+  z-index: 1;
+  mix-blend-mode: screen;
+}
+
+/* Colores de Destello Personalizados por Juego */
+.glow-minecraft { background: radial-gradient(circle at bottom, rgba(76,175,80,0.4), transparent 70%); }
+.glow-fortnite { background: radial-gradient(circle at bottom, rgba(0,196,255,0.4), transparent 70%); }
+.glow-brawl { background: radial-gradient(circle at bottom, rgba(255,107,53,0.4), transparent 70%); }
+.glow-lol { background: radial-gradient(circle at bottom, rgba(200,155,60,0.4), transparent 70%); }
+.glow-valorant { background: radial-gradient(circle at bottom, rgba(255,70,85,0.4), transparent 70%); }
+
+/* Animación Hover sobre los Contenedores */
+.game-img-card-wrapper:hover {
+  transform: translateY(-8px);
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+.game-img-card-wrapper:hover .game-display-img {
+  transform: scale(1.06); /* Zoom fluido */
+}
+
+.game-img-card-wrapper:hover .card-glow {
+  opacity: 1;
+}
+
+/* Modificación de Tamaño y Color del Cursor sobre las Tarjetas */
+body:has(.game-image-link:hover) .cursor { 
+  width: 22px; 
+  height: 22px; 
+  background: var(--accent2); 
+}
+
+/* ===== SECCIÓN FORMULARIO / INFERIOR ===== */
+.categories-section {
+  background: var(--bg2);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 5rem 2rem;
+}
+
+/* Botón estilo Neon */
+.btn-primary {
+  font-family: var(--font-tech); 
+  font-size: 0.75rem; 
+  letter-spacing: 0.15em;
+  background: var(--accent) !important; 
+  color: var(--bg) !important;
+  border: none !important;
+  padding: 14px 32px; 
+  border-radius: 4px;
+  font-weight: 700;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 0 30px rgba(0,245,255,0.25);
+}
+
+.btn-primary:hover { 
+  transform: translateY(-2px); 
+  box-shadow: 0 0 45px rgba(0,245,255,0.45); 
+}
+
+/* ===== ANIMACIONES NATIVAS ===== */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-30px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* ===== RESPONSIVE CRÍTICO ===== */
+@media (max-width: 991px) {
+  .navbar-custom .navbar-collapse {
+    background: var(--bg2);
+    padding: 1.5rem;
+    border-radius: var(--radius);
+    margin-top: 12px;
+    border: 1px solid var(--border);
+  }
+  .nav {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero-title { font-size: clamp(3rem, 15vw, 6rem); }
+  .games-section { padding: 4rem 1rem; }
+}
+/* --- ESTILOS PARA LA IMAGEN DEL HERO AL LADO DEL TEXTO --- */
+.hero-image-wrapper {
+  position: relative;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid rgba(0, 245, 255, 0.2);
+  box-shadow: 0 0 30px rgba(0, 245, 255, 0.15);
+  transition: transform 0.4s ease, border-color 0.4s ease;
+}
+
+.hero-collage-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+/* Efecto glow o iluminación trasera para la imagen horizontal */
+.hero-img-glow {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(45deg, rgba(0, 245, 255, 0.1), rgba(255, 60, 95, 0.1));
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Animación sutil cuando pasas el ratón por la imagen principal */
+.hero-image-wrapper:hover {
+  transform: translateY(-4px) scale(1.01);
+  border-color: var(--accent);
+  box-shadow: 0 0 40px rgba(0, 245, 255, 0.3);
+}
+/* --- AJUSTE DE ESPACIADO SUPERIOR --- */
+/* --- AJUSTE DE ESPACIADO SUPERIOR CORRECTO --- */
+.game-page-main {
+  margin-top: 0 !important;
+  padding-top: 110px !important; /* Espacio exacto para que la barra de navegación no tape el botón */
+}
+
+/* --- BOTÓN VOLVER CON EFECTO GAMER REFORZADO --- */
+.btn-back-neon {
+  font-family: var(--font-tech);
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  padding: 8px 18px;
+  border-radius: 4px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  position: relative;
+  z-index: 10; /* Asegura que el botón siempre esté por encima de cualquier fondo */
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.btn-back-neon:hover {
+  color: #00f5ff; /* Color cian/neón brillante al pasar el mouse */
+  border-color: #00f5ff;
+  background: rgba(0, 245, 255, 0.08);
+  box-shadow: 0 0 15px rgba(0, 245, 255, 0.4);
+  transform: translateX(-4px); /* Efecto de retroceso sutil */
+}
+/* --- SECCIÓN DE DESCARGA PREMIUM --- */
+.download-zone-box {
+  background: linear-gradient(135deg, rgba(6, 8, 16, 0.8) 0%, rgba(15, 23, 42, 0.9) 100%);
+  border: 1px solid rgba(0, 245, 255, 0.2);
+  border-radius: var(--radius);
+  padding: 2.5rem;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 0 40px rgba(0, 245, 255, 0.05);
+}
+
+.download-zone-box::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background: var(--accent);
+}
+
+.btn-download-market {
+  font-family: var(--font-tech);
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  font-weight: 700;
+  padding: 12px 28px;
+  border-radius: 6px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  transition: all 0.3s ease;
+}
+
+.btn-android {
+  background: #25d366;
+  color: #000000;
+  border: 1px solid #25d366;
+}
+
+.btn-android:hover {
+  background: transparent;
+  color: #25d366;
+  box-shadow: 0 0 20px rgba(37, 211, 102, 0.4);
+  transform: translateY(-2px);
+}
+
+.btn-ios {
+  background: #ffffff;
+  color: #000000;
+  border: 1px solid #ffffff;
+}
+
+.btn-ios:hover {
+  background: transparent;
+  color: #ffffff;
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.4);
+  transform: translateY(-2px);
+}
+
+/* --- FICHA TÉCNICA --- */
+.tech-spec-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.tech-spec-list li {
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  font-size: 0.9rem;
+  display: flex;
+  justify-content: space-between;
+}
+
+.tech-spec-list li span:first-child {
+  color: var(--text-muted);
+  font-family: var(--font-tech);
+}
+
+.tech-spec-list li span:last-child {
+  color: #ffffff;
+  font-weight: 600;
+}
+/* --- CUADRADITOS DE INFORMACIÓN INDEPENDIENTES --- */
+.info-square-card {
+  background: rgba(15, 23, 42, 0.6); /* Fondo oscuro semitransparente */
+  border: 1px solid rgba(255, 255, 255, 0.08); /* Borde sutil */
+  border-top: 3px solid #ff3c5f; /* Línea de color arriba estilo gamer */
+  border-radius: 6px;
+  padding: 20px;
+  height: 100%; /* Para que todos tengan la misma altura */
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.info-square-card:hover {
+  transform: translateY(-5px); /* Se eleva un poquito al pasar el mouse */
+  border-color: #00f5ff; /* El borde cambia a cian neón en hover */
+}
+
+.info-square-card h5 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.95rem;
+  letter-spacing: 0.05em;
+  color: #00f5ff; /* Título color neón */
+  margin-bottom: 12px;
+}
+
+.info-square-card p {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.8);
+  margin: 0;
+  line-height: 1.4;
+}
+/* --- HERO BANNER DE UNA SOLA IMAGEN FIJA --- */
+.hero-single-banner {
+  position: relative;
+  width: 100%;
+  height: 60vh; /* Ajusta la altura a tu gusto */
+  min-height: 350px;
+  margin-top: 80px; /* Para esquivar la barra de navegación */
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-single-img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Hace que la imagen se adapte sin deformarse */
+  filter: brightness(0.5); /* Le da un toque oscuro para que resalte el texto */
+  z-index: 1;
+}
+
+/* Contenedor del texto encima de la imagen */
+.hero-single-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  width: 100%;
+  background: linear-gradient(90deg, rgba(2,6,23,0) 0%, rgba(15,23,42,0.85) 50%, rgba(2,6,23,0) 100%);
+  padding: 20px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.hero-single-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  letter-spacing: 0.05em;
+  color: #ffca28; /* Dorado brillante como la imagen */
+  text-shadow: 0 0 20px rgba(255, 202, 40, 0.4);
+  margin: 0;
+}
+/* --- CONFIGURACIÓN DEL BANNER COMPLETO --- */
+.hero-single-banner {
+  position: relative;
+  width: 100%;
+  height: 60vh; /* Altura del banner */
+  min-height: 350px;
+  margin-top: 80px; /* Para que no lo tape la barra de navegación */
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #020617; /* Por si acaso, un fondo oscuro de respaldo */
+}
+
+/* --- CORRECCIÓN DE LA IMAGEN PARA EL ZOOM --- */
+.hero-single-img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100% !important;  /* Obliga a la imagen a ocupar todo el ancho */
+  height: 100% !important; /* Obliga a la imagen a ocupar todo el alto */
+  object-fit: cover;       /* Evita que la foto se deforme al estirarse o achicarse */
+  object-position: center; /* Mantiene el centro de la foto siempre visible */
+  filter: brightness(0.5); /* La oscurece un poco para que tu texto resalte */
+  z-index: 1;
+}
+
+/* --- TEXTO CENTRADO FLOTANTE --- */
+.hero-single-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  width: 100%;
+  background: linear-gradient(90deg, rgba(2,6,23,0) 0%, rgba(15,23,42,0.85) 50%, rgba(2,6,23,0) 100%);
+  padding: 25px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.hero-single-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  letter-spacing: 0.05em;
+  color: #ffca28; /* El dorado brillante que querías */
+  text-shadow: 0 0 20px rgba(255, 202, 40, 0.4);
+  margin: 0;
+}
+/* --- ELIMINAR ESPACIO ENTRE BANNER Y ZONA GAMER --- */
+
+/* Ajusta el banner para que no empuje el contenido de abajo hacia la nada */
+.hero-single-banner {
+  margin-bottom: 20px !important; /* Reduce el espacio debajo del banner */
+}
+
+/* Ajusta la sección donde dice "ZONA GAMER" */
+.games-section {
+  padding-top: 20px !important;   /* Reduce el espacio interno superior */
+  margin-top: 0 !important;       /* Elimina márgenes externos que empujen hacia abajo */
+}
+
+/* Por si acaso el título principal "ZONA GAMER" tiene un margen superior invisible */
+.games-section h2, 
+.games-section .main-title {
+  margin-top: 10px !important;
+  padding-top: 0 !important;
+}

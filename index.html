@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GAMEZONE - Tus Videojuegos</title>
+    
+    <!-- CDN alternativo y ultra estable de Bootstrap 5.3 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css">
+    
+    <!-- Fuentes de Google -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Orbitron:wght@700&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
+    
+    <!-- Tu archivo CSS personalizado -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+    <!-- Capas para el cursor personalizado circular azul -->
+    <div class="cursor"></div>
+    <div class="cursor-trail"></div>
+
+    <!-- Barra de Navegación GAMEZONE Superior -->
+    <nav class="navbar navbar-expand-lg navbar-dark header">
+        <div class="header-inner container-fluid">
+            <div class="logo" onclick="window.location.href='index.html'">
+                <div class="logo-icon">⬡</div>
+                <div class="logo-text">GAME<span class="logo-accent">ZONE</span></div>
+            </div>
+            
+            <button class="navbar-toggler menu-btn" type="button" data-bs-toggle="collapse" data-bs-target="#navGamerMenu" aria-controls="navGamerMenu" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse justify-content-end" id="navGamerMenu">
+                <div class="navbar-nav nav">
+                    <a class="nav-link active" href="index.html">INICIO</a>
+                    
+                    <!-- Menú Desplegable de Juegos -->
+                    <div class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle text-info" href="#" id="juegosDrop" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            JUEGOS
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-dark custom-dropdown-bg" aria-labelledby="juegosDrop">
+                            <li><a class="dropdown-item dropdown-custom-link" href="minecraft.html">MINECRAFT</a></li>
+                            <li><a class="dropdown-item dropdown-custom-link" href="mobile-legends.html">MOBILE LEGENDS</a></li>
+                            <li><a class="dropdown-item dropdown-custom-link" href="brawl-stars.html">BRAWL STARS</a></li>
+                            <li><a class="dropdown-item dropdown-custom-link" href="clash-royale.html">CLASH ROYALE</a></li>
+                            <li><a class="dropdown-item dropdown-custom-link" href="free-fire.html">FREE FIRE</a></li>
+                        </ul>
+                    </div>
+
+                    <a class="nav-link" href="#juegos-grid-section">CATEGORÍAS</a>
+                    <a class="nav-link" href="#formulario-comunidad">CONTACTO</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HÉROE / PORTADA GRANDE (Estilo image_a69960.jpg) -->
+    <!-- BANNER DE UNA SOLA IMAGEN FIJA -->
+    <header class="hero-single-banner">
+        <!-- Imagen fija espectacular integrada directamente -->
+        <img src="juegos.jpg" class="hero-single-img" alt="Portal de Juegos Favoritos">
+        
+        <!-- Texto dorado encima de la imagen -->
+        <div class="hero-single-content">
+            <h1 class="hero-single-title">EL PORTAL DE TUS JUEGOS FAVORITOS</h1>
+        </div>
+    </header>
+    <!-- REJILLA DE IMÁGENES REPOSITORIO GAMER (Módulos independientes) -->
+    <main class="games-section container" id="juegos-grid-section">
+        <div class="section-header text-center">
+            <p class="section-tag">SELECCIONA TU ARENA</p>
+            <h2 class="section-title">ZONA <span class="accent">GAMER</span></h2>
+        </div>
+
+        <!-- Se usa row-cols para que Bootstrap controle el tamaño exacto de cada columna en pantalla -->
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-5 g-4 justify-content-center">
+            
+            <!-- Minecraft -->
+            <div class="col">
+                <a href="minecraft.html" class="game-image-link">
+                    <div class="game-img-card-wrapper">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRKKFMQHC-sjNfqXg8xjFQq3koJ27viX0k3Ew&s" class="game-display-img" alt="Minecraft">
+                        <div class="card-glow glow-minecraft"></div>
+                        <div class="game-card-label">MINECRAFT</div>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Mobile Legends -->
+            <div class="col">
+                <a href="mobile-legends.html" class="game-image-link">
+                    <div class="game-img-card-wrapper">
+                        <img src="https://m.media-amazon.com/images/M/MV5BODhlZDk5Y2EtMGFhOS00MTQ5LTgwNjgtYTI2ZmE1Y2ZjMDE2XkEyXkFqcGc@._V1_.jpg" class="game-display-img" alt="Mobile Legends">
+                        <div class="card-glow glow-fortnite"></div>
+                        <div class="game-card-label">MOBILE LEGENDS</div>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Brawl Stars -->
+            <div class="col">
+                <a href="brawl-stars.html" class="game-image-link">
+                    <div class="game-img-card-wrapper">
+                        <img src="https://m.media-amazon.com/images/M/MV5BMzVkNDFkNjEtZDE1OC00MTJmLWIxNjQtYWM1MWQxNThiODI0XkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg" class="game-display-img" alt="Brawl Stars">
+                        <div class="card-glow glow-brawl"></div>
+                        <div class="game-card-label">BRAWL STARS</div>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Clash Royale -->
+            <div class="col">
+                <a href="clash-royale.html" class="game-image-link">
+                    <div class="game-img-card-wrapper">
+                        <img src="https://assetsio.gnwcdn.com/cobb48.jpg?width=380&quality=85&format=jpg&auto=webp" class="game-display-img" alt="Clash Royale">
+                        <div class="card-glow glow-lol"></div>
+                        <div class="game-card-label">CLASH ROYALE</div>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Free Fire -->
+            <div class="col">
+                <a href="free-fire.html" class="game-image-link">
+                    <div class="game-img-card-wrapper">
+                        <img src="https://static.wikia.nocookie.net/doblaje/images/c/ca/Garena_Free_Fire_Poster.jpg/revision/latest/thumbnail/width/360/height/360?cb=20221007180531&path-prefix=es" class="game-display-img" alt="Free Fire">
+                        <div class="card-glow glow-valorant"></div>
+                        <div class="game-card-label">FREE FIRE</div>
+                    </div>
+                </a>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Formulario de Suscripción -->
+    <section id="formulario-comunidad" class="categories-section py-5">
+        <div class="container" style="max-width: 600px;">
+            <div class="text-center mb-4">
+                <p class="section-tag">SISTEMA DE REGISTRO</p>
+                <h3 class="section-title fs-2">ÚNETE AL CLAN</h3>
+            </div>
+            <!-- Formulario Gamer Completo -->
+<form id="gamerForm" action="#" method="POST" class="game-form p-4" style="background: rgba(11, 14, 20, 0.6); border: 1px solid rgba(0, 245, 255, 0.2); border-radius: 8px; max-width: 500px; margin: 0 auto;">
+    
+    <!-- 1. Campo de Nickname / Nombre -->
+    <div class="mb-4">
+        <label for="inputName" class="form-label font-tech text-white" style="letter-spacing: 0.1em; font-size: 0.9rem;">
+            NICKNAME
+        </label>
+        <input type="text" class="form-control" id="inputName" placeholder="Tu Nombre Gamer" required
+               style="background-color: rgba(11, 14, 20, 0.8) !important; color: #ffffff !important; border: 1px solid #00f5ff; padding: 12px; box-shadow: 0 0 10px rgba(0, 245, 255, 0.1);">
+    </div>
+
+    <!-- 2. Campo de Correo Electrónico -->
+    <div class="mb-4">
+        <label for="inputEmail" class="form-label font-tech text-white" style="letter-spacing: 0.1em; font-size: 0.9rem;">
+            CORREO ELECTRÓNICO
+        </label>
+        <input type="email" class="form-control" id="inputEmail" placeholder="tu@correo.com" required
+               style="background-color: rgba(11, 14, 20, 0.8) !important; color: #ffffff !important; border: 1px solid #00f5ff; padding: 12px; box-shadow: 0 0 10px rgba(0, 245, 255, 0.1);">
+    </div>
+
+    <!-- 3. Campo de Contraseña (Añadido con estilo rosa neón) -->
+    <div class="mb-4">
+        <label for="password" class="form-label font-tech text-white" style="letter-spacing: 0.1em; font-size: 0.9rem;">
+            CONTRASEÑA
+        </label>
+        <input type="password" class="form-control" id="password" placeholder="••••••••" required
+               style="background-color: rgba(11, 14, 20, 0.8) !important; color: #ffffff !important; border: 1px solid #00f5ff; padding: 12px; font-family: sans-serif; box-shadow: 0 0 10px rgba(255, 60, 95, 0.1);">
+    </div>
+
+    <!-- 4. Selector de Juego Favorito -->
+    <div class="mb-4">
+        <label for="favGame" class="form-label font-tech text-white" style="letter-spacing: 0.1em; font-size: 0.9rem;">
+            SELECCIONA TU JUEGO FAVORITO
+        </label>
+        <select class="form-select" id="favGame" required
+                style="background-color: rgba(11, 14, 20, 0.8) !important; color: #ffffff !important; border: 1px solid #00f5ff; padding: 12px; box-shadow: 0 0 10px rgba(0, 245, 255, 0.1);">
+            <option value="" selected disabled>Elige un juego...</option>
+            <option value="Free Fire">Free Fire</option>
+            <option value="Minecraft">Minecraft</option>
+            <option value="Brawl Stars">Brawl Stars</option>
+            <option value="Clash Royale">Clash Royale</option>
+        </select>
+    </div>
+
+    <!-- Botón de Envío -->
+    <div class="text-center mt-4">
+        <button type="submit" class="btn btn-outline-info font-tech w-100" style="letter-spacing: 0.1em; font-weight: 700; padding: 12px; border-image: linear-gradient(to right, #00f5ff, #ff3c5f) 1;">
+            UNIRSE A LA COMUNIDAD
+        </button>
+    </div>
+
+    <!-- Contenedor para los mensajes de alerta de JavaScript (Éxito o Error) -->
+    <div id="formFeedback" class="text-center mt-3 fw-bold"></div>
+
+</form>
+            <div id="formFeedback" class="text-center mt-3 text-info"></div>
+        </div>
+    </section>
+
+    <!-- JS de Bootstrap y dependencias desde un CDN unificado y sólido -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+    <!-- Tu archivo Script personalizado -->
+    <script src="script.js"></script>
+    <footer class="mt-5 pt-5 pb-4" style="background-color: #06080c; border-top: 2px solid #ff3c5f; box-shadow: 0 -5px 15px rgba(255, 60, 95, 0.1);">
+    <div class="container text-center text-md-start">
+        <div class="row text-center text-md-start mt-3 pb-3">
+            
+            <div class="col-md-3 col-lg-3 col-xl-3 mx-auto mt-3">
+                <h5 class="text-uppercase mb-4 font-weight-bold font-tech" style="color: #00f5ff; font-weight: 700; letter-spacing: 0.1em;">
+                    GAMEZONE
+                </h5>
+                <p style="color: #b0b5c0; font-size: 0.95rem; line-height: 1.6;">
+                    Tu portal definitivo de videojuegos sandbox y battle royale. Únete a la comunidad y domina la partida.
+                </p>
+            </div>
+
+            <div class="col-md-2 col-lg-2 col-xl-2 mx-auto mt-3">
+                <h5 class="text-uppercase mb-4 font-weight-bold font-tech" style="color: #ffffff; font-size: 1rem; letter-spacing: 0.05em;">
+                    Navegación
+                </h5>
+                <p><a href="index.html" class="text-decoration-none" style="color: #a0a5b0; font-weight: 500; transition: color 0.2s;" onmouseover="this.style.color='#00f5ff'" onmouseout="this.style.color='#a0a5b0'">Inicio</a></p>
+                <p><a href="#juegos" class="text-decoration-none" style="color: #a0a5b0; font-weight: 500; transition: color 0.2s;" onmouseover="this.style.color='#00f5ff'" onmouseout="this.style.color='#a0a5b0'">Juegos</a></p>
+                <p><a href="#categorias" class="text-decoration-none" style="color: #a0a5b0; font-weight: 500; transition: color 0.2s;" onmouseover="this.style.color='#00f5ff'" onmouseout="this.style.color='#a0a5b0'">Categorías</a></p>
+            </div>
+
+            <div class="col-md-3 col-lg-2 col-xl-2 mx-auto mt-3">
+                <h5 class="text-uppercase mb-4 font-weight-bold font-tech" style="color: #ffffff; font-size: 1rem; letter-spacing: 0.05em;">
+                    Destacados
+                </h5>
+                <p><a href="free-fire.html" class="text-decoration-none" style="color: #a0a5b0; font-weight: 500; transition: color 0.2s;" onmouseover="this.style.color='#ff3c5f'" onmouseout="this.style.color='#a0a5b0'">Free Fire</a></p>
+                <p><a href="minecraft.html" class="text-decoration-none" style="color: #a0a5b0; font-weight: 500; transition: color 0.2s;" onmouseover="this.style.color='#ff3c5f'" onmouseout="this.style.color='#a0a5b0'">Minecraft</a></p>
+                <p><a href="brawl-stars.html" class="text-decoration-none" style="color: #a0a5b0; font-weight: 500; transition: color 0.2s;" onmouseover="this.style.color='#ff3c5f'" onmouseout="this.style.color='#a0a5b0'">Brawl Stars</a></p>
+            </div>
+
+            <div class="col-md-4 col-lg-3 col-xl-3 mx-auto mt-3">
+                <h5 class="text-uppercase mb-4 font-weight-bold font-tech" style="color: #ffffff; font-size: 1rem; letter-spacing: 0.05em;">
+                    Contacto
+                </h5>
+                <p style="color: #b0b5c0; font-size: 0.9rem;"><i class="fas fa-home me-2" style="color: #00f5ff;"></i> GameZone HQ</p>
+                <p style="color: #b0b5c0; font-size: 0.9rem;"><i class="fas fa-envelope me-2" style="color: #ff3c5f;"></i> soporte@gamezone.com</p>
+                
+                <div class="mt-4">
+                    <h6 class="text-uppercase mb-3 font-tech" style="color: #ffffff; font-size: 0.8rem; letter-spacing: 0.1em;">Síguenos</h6>
+                    <a href="#" class="me-3 text-decoration-none" style="color: #a0a5b0; font-size: 1.3rem; transition: color 0.2s;" onmouseover="this.style.color='#1877f2'" onmouseout="this.style.color='#a0a5b0'"><i class="fab fa-facebook"></i></a>
+                    <a href="#" class="me-3 text-decoration-none" style="color: #a0a5b0; font-size: 1.3rem; transition: color 0.2s;" onmouseover="this.style.color='#e1306c'" onmouseout="this.style.color='#a0a5b0'"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="me-3 text-decoration-none" style="color: #a0a5b0; font-size: 1.3rem; transition: color 0.2s;" onmouseover="this.style.color='#ff0000'" onmouseout="this.style.color='#a0a5b0'"><i class="fab fa-youtube"></i></a>
+                    <a href="#" class="me-3 text-decoration-none" style="color: #a0a5b0; font-size: 1.3rem; transition: color 0.2s;" onmouseover="this.style.color='#1da1f2'" onmouseout="this.style.color='#a0a5b0'"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+            
+        </div>
+
+        <hr class="mb-4" style="border-top: 1px solid rgba(255,255,255,0.15);">
+
+        <div class="row align-items-center">
+            <div class="col-md-7 col-lg-8">
+                <p style="color: #8a909d; font-size: 0.85rem;">
+                    © 2026 Copyright: <strong style="color: #00f5ff;">GameZone</strong> - Todos los derechos reservados.
+                </p>
+            </div>
+            <div class="col-md-5 col-lg-4 text-center text-md-end">
+                <p style="color: #8a909d; font-size: 0.85rem;">
+                    Diseñado para Gamers 🎮
+                </p>
+            </div>
+        </div>
+    </div>
+</footer>
+</body>
+</html>
